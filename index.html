@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitu- Todoist</title>
+    <link rel="shortcut icon" href="/assets/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <img src="/assets/logo.png" alt="loading img....">
+        <p>Your personal TO DO App</p>
+    </header>
+
+    <div class="board" id="board">
+        <div class="column" id="todo-col" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="column-header">
+                <h2>To Do</h2>
+            </div>
+            <div class="task-list" id="todo">
+                </div>
+            <button class="btn" onclick="openAddTaskModal('todo')">Add Task</button>
+        </div>
+
+        <div class="column" id="progress-col" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="column-header">
+                <h2>In Progress</h2>
+            </div>
+            <div class="task-list" id="inprogress">
+                </div>
+            <button class="btn" onclick="openAddTaskModal('inprogress')">Add Task</button>
+        </div>
+
+        <div class="column" id="done-col" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="column-header">
+                <h2>Done</h2>
+            </div>
+            <div class="task-list" id="done">
+                </div>
+            <button class="btn" onclick="openAddTaskModal('done')">Add Task</button>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Add New Task</h2>
+            <input type="text" id="taskInput" placeholder="Enter task description...">
+            <input type="hidden" id="columnIdInput">
+            <input type="hidden" id="taskIdInput"> 
+            <button class="btn" onclick="saveTask()">Save Task</button>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
